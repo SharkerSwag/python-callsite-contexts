@@ -15,6 +15,7 @@ This uses only the standard library and the checked-in data. It checks the input
 - results/folds.csv gives the held-out comparisons. A row represents one polymorphic site and one fold with both training and test events, even if its training data contain a single target.
 - all_results/ repeats the analysis with dunder targets included. The main analysis drops target names beginning **and** ending with two underscores.
 - python summary.py prints pooled and leave-pyparsing-out totals, per-site win/loss counts, per-fold differences and code-level examples.
+- python agreement.py generates results/agreement.csv. It checks every held-out prediction of the label-preserving cut (exact) against K8, including fallback. It also separates the prediction changes under thin into added errors, corrections, and cases where both choices were incorrect.
 - figures/ contains the vector originals. To redraw them, install matplotlib 3.10.8 and run python figures.py. Set CJK_FONT to a path to a Chinese font if Microsoft YaHei is unavailable. The horizontal panels in the budget figure use full-data fits.
 
 ## What is measured
