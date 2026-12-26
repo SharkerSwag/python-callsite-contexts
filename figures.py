@@ -290,7 +290,64 @@ def budget():
     save(f, "budget")
 
 
+def cache():
+    from cache_case import extract
+
+    rows = extract()
+    f = plt.figure(figsize=(6.65, 2.02))
+    a = f.add_axes([0, 0, 1, 1])
+    a.set_xlim(0, 478)
+    a.set_ylim(145, 0)
+    a.axis("off")
+
+    def text(x, y, t, size=8.7, col=ink, ha="center", font=CN):
+        a.text(
+            x, y, t, ha=ha, va="center", color=col, fontproperties=font, fontsize=size
+        )
+
+    for x, y, X, Y in [
+        (112, 72, 149, 72),
+        (149, 42, 149, 108),
+        (149, 42, 182, 42),
+        (149, 108, 182, 108),
+    ]:
+        a.plot([x, X], [y, Y], c=gray, lw=0.95)
+    for x, t in [
+        (55, "相同的七层历史"),
+        (246, "第八层调用行号与目标频数"),
+        (379, "K8 误判"),
+        (446, "合并后误判"),
+    ]:
+        text(x, 10, t, 9.1)
+    a.plot([1, 477], [20, 20], c=pale, lw=0.65)
+
+    def group(x, y, row, caption):
+        line, n0, n1, p, _, _ = row
+        text(x, y - 15, caption, 8.5)
+        w = 102 * n0 / (n0 + n1)
+        for left, width, num, co in [
+            (x - 51, w, n0, blue),
+            (x - 51 + w, 102 - w, n1, teal),
+        ]:
+            a.barh(y, width, left=left, height=15, color=co)
+            text(left + width / 2, y, str(num), 8.7, "white", font=None)
+        text(x, y + 15, "预测 " + ("U" if p == 0 else "F"), 8.4, [blue, teal][p])
+
+    group(58, 72, rows[0], "合并节点")
+    for y, row in zip([42, 108], rows[1:]):
+        group(238, y, row, "core.py   L" + row[0])
+        _, n0, n1, p, t0, t1 = row
+        for x, err in [(379, t1 if p == 0 else t0), (446, t1)]:
+            text(x, y, f"{err} / {t0 + t1}", 9.4, orange if err else teal, font=None)
+    a.plot([323, 323], [25, 130], c=pale, lw=0.65)
+    for x, t, col in [(7, "U   UnboundedCache", blue), (130, "F   FifoCache", teal)]:
+        text(x, 137, t, 8.2, col, "left", font=None)
+    text(413, 137, "误判数 / 留出事件数", 8.2, gray)
+    save(f, "cache")
+
+
 if __name__ == "__main__":
     case()
     depths()
     budget()
+    cache()
