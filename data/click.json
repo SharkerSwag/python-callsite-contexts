@@ -1,0 +1,15 @@
+{
+  "project": "click",
+  "version": "8.1.8",
+  "tests": [
+    "tests"
+  ],
+  "counts": {
+    "passed": 637,
+    "skipped": 1,
+    "setup_skipped": 12
+  },
+  "python": "3.10.6",
+  "rows": 5326,
+  "events": 62834
+}

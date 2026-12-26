@@ -1,0 +1,14 @@
+{
+  "project": "markdown",
+  "version": "3.7",
+  "tests": [
+    "tests"
+  ],
+  "counts": {
+    "passed": 1017,
+    "skipped": 64
+  },
+  "python": "3.10.6",
+  "rows": 9434,
+  "events": 992800
+}

@@ -1,0 +1,16 @@
+{
+  "project": "pyparsing",
+  "version": "3.2.3",
+  "tests": [
+    "tests/test_unit.py",
+    "tests/test_simple_unit.py",
+    "tests/test_util.py"
+  ],
+  "counts": {
+    "passed": 1852,
+    "skipped": 6
+  },
+  "python": "3.10.6",
+  "rows": 127203,
+  "events": 15974875
+}

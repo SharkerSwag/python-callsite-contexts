@@ -1,0 +1,14 @@
+{
+  "project": "sqlparse",
+  "version": "0.5.3",
+  "tests": [
+    "tests"
+  ],
+  "counts": {
+    "passed": 462,
+    "skipped": 2
+  },
+  "python": "3.10.6",
+  "rows": 7738,
+  "events": 405437
+}

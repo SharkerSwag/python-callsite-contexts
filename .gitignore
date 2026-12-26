@@ -1,0 +1,6 @@
+__pycache__/
+*.log
+corpus/
+.venv/
+.ruff_cache/
+*.pyc

@@ -1,0 +1,17 @@
+{
+  "project": "networkx",
+  "version": "3.4.2",
+  "tests": [
+    "networkx/classes/tests",
+    "networkx/generators/tests",
+    "networkx/readwrite/tests"
+  ],
+  "counts": {
+    "passed": 2136,
+    "setup_skipped": 38,
+    "skipped": 3
+  },
+  "python": "3.10.6",
+  "rows": 9094,
+  "events": 4166733
+}
